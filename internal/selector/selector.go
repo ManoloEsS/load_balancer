@@ -37,6 +37,9 @@ func (sl *Selector) Select() *backend.Server {
 }
 
 func (sl *Selector) roundRobin() *backend.Server {
+	sl.mutex.Lock()
+	defer sl.mutex.Unlock()
+
 	current := sl.current
 	next := (sl.current + 1) % len(sl.backends)
 	sl.current = next
