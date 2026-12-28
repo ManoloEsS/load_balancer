@@ -13,7 +13,7 @@ func main() {
 	// load configuration
 	config, err := config.LoadConfig(config.Config_file)
 	if err != nil {
-		fmt.Printf("config: %w", err)
+		fmt.Printf("config: %v", err)
 	}
 
 	// create load balancer
